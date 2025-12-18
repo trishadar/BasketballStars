@@ -1,0 +1,114 @@
+[gd_scene load_steps=24 format=3 uid="uid://ck4ns6rya5dol"]
+
+[ext_resource type="Script" path="res://main.gd" id="1_4amxj"]
+[ext_resource type="Texture2D" uid="uid://bgpvx1se7jtf1" path="res://mainButtons/play.png" id="2_36370"]
+[ext_resource type="Texture2D" uid="uid://dkurajideag4n" path="res://menuBack.png" id="2_oi14l"]
+[ext_resource type="Texture2D" uid="uid://c03u5lwwijx4n" path="res://mainButtons/quit.png" id="3_418sg"]
+[ext_resource type="Texture2D" uid="uid://bs4scoubtxwg" path="res://mainButtons/title.png" id="5_j8kc4"]
+[ext_resource type="Texture2D" uid="uid://bdti05cqm1t1o" path="res://mainButtons/bkgd.png" id="6_ucxkt"]
+[ext_resource type="AudioStream" uid="uid://bodijbmgew63d" path="res://audio/Basketball Stars - Main Theme.mp3" id="7_rq2r1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_aeyyg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wc81r"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_434bl"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jx5vx"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_eeedw"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cipgs"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_23skq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_itf4h"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_46cn3"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ki4ro"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ktskx"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ms07a"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3e1yf"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j1yfs"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_e8skx"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_kldsa"]
+load_path = "res://.godot/imported/musicB.png-14f955c2f2f19734f3230dcbebddbac0.ctex"
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_4amxj")
+
+[node name="Play" type="Button" parent="."]
+offset_left = 400.0
+offset_top = 315.0
+offset_right = 1908.0
+offset_bottom = 823.0
+scale = Vector2(0.23, 0.23)
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_aeyyg")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_wc81r")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_434bl")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_jx5vx")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_eeedw")
+icon = ExtResource("2_36370")
+icon_alignment = 2
+
+[node name="Quit" type="Button" parent="."]
+offset_left = 400.0
+offset_top = 419.0
+offset_right = 1908.0
+offset_bottom = 927.0
+scale = Vector2(0.23, 0.23)
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_cipgs")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_23skq")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_itf4h")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_46cn3")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ki4ro")
+text = "
+
+"
+icon = ExtResource("3_418sg")
+icon_alignment = 1
+
+[node name="MenuBack" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(598.25, 421.125)
+scale = Vector2(0.516016, 0.498242)
+texture = ExtResource("2_oi14l")
+
+[node name="Title" type="Sprite2D" parent="."]
+position = Vector2(572, 107)
+scale = Vector2(0.6125, 0.57)
+texture = ExtResource("5_j8kc4")
+
+[node name="Bkgd" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(573, 324.5)
+scale = Vector2(0.613745, 0.511719)
+texture = ExtResource("6_ucxkt")
+
+[node name="Button2" type="Button" parent="."]
+offset_left = 1085.0
+offset_top = -5.99997
+offset_right = 2373.0
+offset_bottom = 1327.0
+scale = Vector2(0.06, 0.06)
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_ktskx")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_ms07a")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_3e1yf")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_j1yfs")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_e8skx")
+icon = SubResource("CompressedTexture2D_kldsa")
+
+[node name="music" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_rq2r1")
+
+[connection signal="ready" from="." to="." method="_on_ready"]
+[connection signal="pressed" from="Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]

@@ -1,0 +1,515 @@
+[gd_scene load_steps=40 format=3 uid="uid://bhw3c5fm8x76v"]
+
+[ext_resource type="Script" path="res://mockPlayerPump.gd" id="1_8er6c"]
+[ext_resource type="Texture2D" uid="uid://c3xu405qh3rty" path="res://fallWatson/watsonFall1.png" id="1_s82qn"]
+[ext_resource type="Texture2D" uid="uid://diok662sp7hts" path="res://fallWatson/watsonFallNoBall.png" id="2_u441j"]
+[ext_resource type="Texture2D" uid="uid://bjtlw3ta3krsx" path="res://idleWatson/watson1.png" id="3_8ypfd"]
+[ext_resource type="Texture2D" uid="uid://cd166vf24njbj" path="res://idleWatson/watson2.png" id="4_v7t6v"]
+[ext_resource type="Texture2D" uid="uid://bkt265q0cccx8" path="res://idleWatson/watson3.png" id="5_0bo7x"]
+[ext_resource type="Texture2D" uid="uid://byf5le28p56ql" path="res://idleWatson/watson4.png" id="6_wlkpd"]
+[ext_resource type="Texture2D" uid="uid://cl77hd5s5rend" path="res://idleWatson/watsonIdleNoBall.png" id="7_paafr"]
+[ext_resource type="Texture2D" uid="uid://dl3d5pfbhgsl1" path="res://infoScreen/watsonPump/watsonPump1.png" id="8_hrlcd"]
+[ext_resource type="Texture2D" uid="uid://3hpbboc4mqy0" path="res://infoScreen/watsonPump/watsonPump2.png" id="9_nxw6u"]
+[ext_resource type="Texture2D" uid="uid://d0lanhb4d7npn" path="res://infoScreen/watsonPump/watsonPump3.png" id="10_kxwgh"]
+[ext_resource type="Texture2D" uid="uid://8stvx2gent4o" path="res://runWatson/watsonRun1.png" id="11_1oh7x"]
+[ext_resource type="Texture2D" uid="uid://c05f43r47r0vs" path="res://runWatson/watsonRun2.png" id="12_4f4ru"]
+[ext_resource type="Texture2D" uid="uid://caii7ux3n35nv" path="res://runWatson/watsonRun3.png" id="13_bid7x"]
+[ext_resource type="Texture2D" uid="uid://cy6xaixchuwye" path="res://runWatson/watsonRun4.png" id="14_pt7hp"]
+[ext_resource type="Texture2D" uid="uid://cvt77i7gurbv6" path="res://runWatson/watsonRunNoBall1.png" id="15_lxedn"]
+[ext_resource type="Texture2D" uid="uid://dhsrdfbbt8b6y" path="res://runWatson/watsonRunNoBall2.png" id="16_a7sma"]
+[ext_resource type="Texture2D" uid="uid://8v4buvu2168" path="res://runWatson/watsonRunNoBall3.png" id="17_0pbjr"]
+[ext_resource type="Texture2D" uid="uid://nexgxwphd2lj" path="res://runWatson/watsonRunNoBall4.png" id="18_mw4rk"]
+[ext_resource type="Texture2D" uid="uid://b2qah20u68q4i" path="res://infoScreen/watsonShot/watsonShot1.png" id="19_4oe23"]
+[ext_resource type="Texture2D" uid="uid://f1g8acroxrql" path="res://infoScreen/watsonShot/watsonShot2.png" id="20_5twda"]
+[ext_resource type="Texture2D" uid="uid://cryttf6okj6j6" path="res://infoScreen/watsonShot/watsonShot3.png" id="21_ay0w0"]
+[ext_resource type="Texture2D" uid="uid://oh65r23bipbm" path="res://infoScreen/watsonShot/watsonShot4.png" id="22_ehkt8"]
+[ext_resource type="Texture2D" uid="uid://b8te2d8dnuca6" path="res://infoScreen/watsonShot/watsonShot5.png" id="23_s8ckg"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_doi3o"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_s82qn")
+}],
+"loop": true,
+"name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_u441j")
+}],
+"loop": true,
+"name": &"fallNoBall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_8ypfd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_v7t6v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_0bo7x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_wlkpd")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_paafr")
+}],
+"loop": true,
+"name": &"idleNoBall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_hrlcd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_nxw6u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_kxwgh")
+}],
+"loop": true,
+"name": &"pump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_1oh7x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_4f4ru")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_bid7x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_pt7hp")
+}],
+"loop": true,
+"name": &"run",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_lxedn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_a7sma")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_0pbjr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_mw4rk")
+}],
+"loop": true,
+"name": &"runNoBall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_4oe23")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_5twda")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_ay0w0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_ehkt8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_s8ckg")
+}],
+"loop": true,
+"name": &"shot",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_3f38r"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_8iaee"]
+resource_name = "block"
+length = 0.7
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"block"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+
+[sub_resource type="Animation" id="Animation_jfcdj"]
+resource_name = "dash"
+length = 1.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"dash"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+}
+
+[sub_resource type="Animation" id="Animation_q3fx2"]
+resource_name = "fall"
+length = 0.1
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"fall"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_d7g7v"]
+resource_name = "fallNoBall"
+length = 0.1
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0333333),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"fallNoBall"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.0333333),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_wnnjs"]
+resource_name = "idle"
+length = 0.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_altk3"]
+resource_name = "idleNoBall"
+length = 0.1
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"idleNoBall"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_8aq4f"]
+resource_name = "pump"
+length = 0.65
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"pump"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.166667, 0.233333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+
+[sub_resource type="Animation" id="Animation_5ees0"]
+resource_name = "run"
+length = 0.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"run"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_lvgrs"]
+resource_name = "runNoBall"
+length = 0.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"runNoBall"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_1hjpi"]
+resource_name = "shot"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"shot"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4]
+}
+
+[sub_resource type="Animation" id="Animation_fpkrh"]
+resource_name = "steal"
+length = 0.9
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"steal"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.233333, 0.333333, 0.4, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0fse5"]
+_data = {
+"RESET": SubResource("Animation_3f38r"),
+"block": SubResource("Animation_8iaee"),
+"dash": SubResource("Animation_jfcdj"),
+"fall": SubResource("Animation_q3fx2"),
+"fallNoBall": SubResource("Animation_d7g7v"),
+"idle": SubResource("Animation_wnnjs"),
+"idleNoBall": SubResource("Animation_altk3"),
+"pump": SubResource("Animation_8aq4f"),
+"run": SubResource("Animation_5ees0"),
+"runNoBall": SubResource("Animation_lvgrs"),
+"shot": SubResource("Animation_1hjpi"),
+"steal": SubResource("Animation_fpkrh")
+}
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ksf2l"]
+radius = 56.0
+height = 158.0
+
+[node name="mockPlayerPump" type="CharacterBody2D"]
+script = ExtResource("1_8er6c")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(3, 11)
+scale = Vector2(0.192, 0.192)
+sprite_frames = SubResource("SpriteFrames_doi3o")
+animation = &"pump"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_0fse5")
+}
+autoplay = "idle"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, 0)
+shape = SubResource("CapsuleShape2D_ksf2l")
+
+[connection signal="ready" from="." to="." method="_on_ready"]

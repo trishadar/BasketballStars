@@ -1,0 +1,90 @@
+[gd_scene load_steps=21 format=3 uid="uid://d2vpql3fwgjpo"]
+
+[ext_resource type="Script" path="res://info.gd" id="1_5y1dw"]
+[ext_resource type="Texture2D" uid="uid://dibidx1vdxlda" path="res://infoScreen/infoBack2.png" id="2_wfm8c"]
+[ext_resource type="Texture2D" uid="uid://bw3xloxigbv3c" path="res://infoScreen/okBut.png" id="3_mvpdp"]
+[ext_resource type="AudioStream" uid="uid://bodijbmgew63d" path="res://audio/Basketball Stars - Main Theme.mp3" id="4_8qcbn"]
+[ext_resource type="PackedScene" uid="uid://bigjtxoth1te" path="res://mockPlayer.tscn" id="5_bksy1"]
+[ext_resource type="PackedScene" uid="uid://bhw3c5fm8x76v" path="res://mockPlayerPump.tscn" id="6_ngcs3"]
+[ext_resource type="PackedScene" uid="uid://d2onhtmixeik" path="res://mockPlayerBlock.tscn" id="7_tke48"]
+[ext_resource type="PackedScene" uid="uid://cnfsroyy5mb6l" path="res://mockPlayerSteal.tscn" id="8_dothx"]
+[ext_resource type="PackedScene" uid="uid://7mi5hnuuwvx0" path="res://mockPlayerDash.tscn" id="9_fgb11"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1iq21"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_t8dtf"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j3r1o"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_h7v37"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_12t1o"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_665ir"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jkif1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_th3jh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_djnxb"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8i6aw"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_4wryd"]
+load_path = "res://.godot/imported/musicB.png-14f955c2f2f19734f3230dcbebddbac0.ctex"
+
+[node name="Node2D2" type="Node2D"]
+script = ExtResource("1_5y1dw")
+
+[node name="InfoBkgd" type="Sprite2D" parent="."]
+position = Vector2(581, 350)
+scale = Vector2(0.61854, 0.552344)
+texture = ExtResource("2_wfm8c")
+
+[node name="Button" type="Button" parent="."]
+offset_left = 419.0
+offset_top = 202.0
+offset_right = 1919.0
+offset_bottom = 702.0
+scale = Vector2(0.2, 0.2)
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_1iq21")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_t8dtf")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_j3r1o")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_h7v37")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_12t1o")
+icon = ExtResource("3_mvpdp")
+
+[node name="Button3" type="Button" parent="."]
+offset_left = 1085.0
+offset_top = -5.99997
+offset_right = 2373.0
+offset_bottom = 1327.0
+scale = Vector2(0.06, 0.06)
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_665ir")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_jkif1")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_th3jh")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_djnxb")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_8i6aw")
+icon = SubResource("CompressedTexture2D_4wryd")
+
+[node name="music" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_8qcbn")
+
+[node name="mockPlayer" parent="." instance=ExtResource("5_bksy1")]
+position = Vector2(113, 453)
+
+[node name="mockPlayerPump" parent="." instance=ExtResource("6_ngcs3")]
+position = Vector2(333, 451)
+
+[node name="mockPlayerBlock" parent="." instance=ExtResource("7_tke48")]
+position = Vector2(1015, 449)
+
+[node name="mockPlayerSteal" parent="." instance=ExtResource("8_dothx")]
+position = Vector2(797, 447)
+
+[node name="mockPlayerDash" parent="." instance=ExtResource("9_fgb11")]
+position = Vector2(580, 444)
+
+[connection signal="ready" from="." to="." method="_on_ready"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button3" to="." method="_on_button_3_pressed"]

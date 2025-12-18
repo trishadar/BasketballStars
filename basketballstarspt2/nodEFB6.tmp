@@ -1,0 +1,139 @@
+[gd_scene load_steps=16 format=3 uid="uid://cb1kjp0cge7rm"]
+
+[ext_resource type="Texture2D" uid="uid://de7yudxsdlaqc" path="res://bkgd2.png" id="1_3g5u0"]
+[ext_resource type="Script" path="res://node_3d.gd" id="1_ylmk5"]
+[ext_resource type="PackedScene" uid="uid://bxaxd6ha0gsa0" path="res://player.tscn" id="2_1ce4u"]
+[ext_resource type="Texture2D" uid="uid://dx2td1cbuaf2k" path="res://worldButtons/pause.png" id="3_ex12i"]
+[ext_resource type="Texture2D" uid="uid://l8xnojr65edc" path="res://worldButtons/rim.png" id="5_su2mk"]
+[ext_resource type="Texture2D" uid="uid://b01rr5dx03gqq" path="res://worldButtons/net1.png" id="6_1n7u7"]
+[ext_resource type="Texture2D" uid="uid://b04jdjlnq8fqq" path="res://worldButtons/net2.png" id="7_uy2bp"]
+[ext_resource type="Texture2D" uid="uid://0or0c16ephlu" path="res://worldButtons/net3.png" id="8_giq4f"]
+[ext_resource type="Script" path="res://net.gd" id="9_dheoy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_88crw"]
+size = Vector2(1925.63, 119.766)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_v1502"]
+load_path = "res://.godot/imported/rim.png-fedc4ad114ce4032c315d21024be4b29.ctex"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_82686"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_1n7u7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_uy2bp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_giq4f")
+}],
+"loop": true,
+"name": &"intro",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_mo2wh"]
+resource_name = "intro"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../AnimationPlayer:root_node")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [NodePath("../AnimatedSprite2D")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 0, 0, 0, 1, 2, 2, 1]
+}
+
+[sub_resource type="Animation" id="Animation_7h1xj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3eirv"]
+_data = {
+"RESET": SubResource("Animation_7h1xj"),
+"intro": SubResource("Animation_mo2wh")
+}
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_ylmk5")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(577, 333)
+scale = Vector2(0.618007, 0.525)
+texture = ExtResource("1_3g5u0")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/StaticBody2D"]
+position = Vector2(-6.15015, 540.819)
+scale = Vector2(1, 1)
+shape = SubResource("RectangleShape2D_88crw")
+
+[node name="Player" parent="." instance=ExtResource("2_1ce4u")]
+position = Vector2(449, 470)
+
+[node name="Button" type="Button" parent="."]
+offset_left = 1026.0
+offset_top = 12.0
+offset_right = 1922.0
+offset_bottom = 897.0
+scale = Vector2(0.06, 0.06)
+icon = ExtResource("3_ex12i")
+
+[node name="Rim" type="Sprite2D" parent="."]
+z_index = 5
+position = Vector2(69.5, 386.5)
+scale = Vector2(0.0835937, 0.113281)
+texture = ExtResource("5_su2mk")
+
+[node name="Rim2" type="Sprite2D" parent="."]
+z_index = 5
+position = Vector2(1078, 374.5)
+scale = Vector2(0.0843751, 0.114844)
+texture = SubResource("CompressedTexture2D_v1502")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(70, 377)
+scale = Vector2(0.09, 0.09)
+sprite_frames = SubResource("SpriteFrames_82686")
+animation = &"intro"
+frame = 1
+script = ExtResource("9_dheoy")
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../AnimatedSprite2D")
+libraries = {
+"": SubResource("AnimationLibrary_3eirv")
+}
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

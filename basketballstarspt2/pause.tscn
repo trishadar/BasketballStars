@@ -1,0 +1,210 @@
+[gd_scene load_steps=33 format=3 uid="uid://bbgfh7afuvvfa"]
+
+[ext_resource type="Script" path="res://pause.gd" id="1_o5j3g"]
+[ext_resource type="Texture2D" uid="uid://dqmuar4isfmxh" path="res://pauseButtons/pauseBack.png" id="2_n6kk5"]
+[ext_resource type="Texture2D" uid="uid://cce0aouv0u7pk" path="res://pauseButtons/menu.png" id="3_i1fy2"]
+[ext_resource type="Texture2D" uid="uid://duadre0vq4bdf" path="res://pauseButtons/resume.png" id="4_l5n1v"]
+[ext_resource type="Texture2D" uid="uid://v0jrqt8nc8y0" path="res://pauseButtons/next.png" id="4_xkrds"]
+[ext_resource type="AudioStream" uid="uid://bodijbmgew63d" path="res://audio/Basketball Stars - Main Theme.mp3" id="5_kfuvx"]
+[ext_resource type="Texture2D" uid="uid://byyjycorwaa7k" path="res://worldButtons/watsonLogo.png" id="6_7f6ao"]
+[ext_resource type="Texture2D" uid="uid://di78ecrcsiguw" path="res://pauseButtons/logoBack.png" id="7_yvx82"]
+[ext_resource type="Texture2D" uid="uid://dyc0uf6s5ynjt" path="res://worldButtons/garciaLogo.png" id="8_42fyh"]
+[ext_resource type="FontFile" uid="uid://dviaugancwdsg" path="res://cursed-timer-ulil-font/CursedTimerUlil-Aznm.ttf" id="9_pno7m"]
+[ext_resource type="Texture2D" uid="uid://d2jd2hjc8qsi3" path="res://pauseButtons/gamePaused.png" id="11_xbkjs"]
+[ext_resource type="Texture2D" uid="uid://blmxvcg6kau1y" path="res://pauseButtons/lost.png" id="12_dyiw8"]
+[ext_resource type="Texture2D" uid="uid://dmr5f85wek31k" path="res://pauseButtons/won.png" id="13_yxivq"]
+[ext_resource type="PackedScene" uid="uid://drxeo3gewtkyf" path="res://watsonReaction.tscn" id="14_h0u3h"]
+[ext_resource type="PackedScene" uid="uid://dcoehxxepwb4m" path="res://garciaReaction.tscn" id="15_2jld5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sf5r1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_uoaxl"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_uj3md"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_eygc5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mgx1y"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hidr0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mkwlm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1lu0c"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7t0dt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5gdmp"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sldf1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xfncm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vixlr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7vq4t"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jy807"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_1jwx7"]
+load_path = "res://.godot/imported/musicB.png-14f955c2f2f19734f3230dcbebddbac0.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_rifxw"]
+load_path = "res://.godot/imported/logoBack.png-557f105483046c1df05231b518630e35.ctex"
+
+[node name="pause" type="Node2D"]
+script = ExtResource("1_o5j3g")
+
+[node name="Bkgd" type="Sprite2D" parent="."]
+position = Vector2(576.5, 366)
+scale = Vector2(0.616409, 0.582813)
+texture = ExtResource("2_n6kk5")
+
+[node name="Button" type="Button" parent="."]
+offset_left = 82.0
+offset_top = 496.0
+offset_right = 1590.0
+offset_bottom = 1004.0
+scale = Vector2(0.3, 0.3)
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_sf5r1")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_uoaxl")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_uj3md")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_eygc5")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_mgx1y")
+icon = ExtResource("3_i1fy2")
+
+[node name="next" type="Button" parent="."]
+z_index = 1
+offset_left = 808.0
+offset_top = 532.0
+offset_right = 2316.0
+offset_bottom = 1032.0
+scale = Vector2(0.23, 0.23)
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_sf5r1")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_uoaxl")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_uj3md")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_eygc5")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_mgx1y")
+icon = ExtResource("4_xkrds")
+
+[node name="Button2" type="Button" parent="."]
+offset_left = 585.0
+offset_top = 494.0
+offset_right = 2093.0
+offset_bottom = 1002.0
+scale = Vector2(0.3, 0.3)
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_hidr0")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_mkwlm")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_1lu0c")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_7t0dt")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5gdmp")
+icon = ExtResource("4_l5n1v")
+
+[node name="Button3" type="Button" parent="."]
+offset_left = 1085.0
+offset_top = -5.99997
+offset_right = 2373.0
+offset_bottom = 1327.0
+scale = Vector2(0.06, 0.06)
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_sldf1")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_xfncm")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_vixlr")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_7vq4t")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_jy807")
+icon = SubResource("CompressedTexture2D_1jwx7")
+
+[node name="music" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_kfuvx")
+
+[node name="WatsonLogo" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(183, 249)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("6_7f6ao")
+
+[node name="LogoBack" type="Sprite2D" parent="."]
+position = Vector2(179, 247)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("7_yvx82")
+
+[node name="LogoBack2" type="Sprite2D" parent="."]
+position = Vector2(984, 235)
+scale = Vector2(0.2, 0.2)
+texture = SubResource("CompressedTexture2D_rifxw")
+
+[node name="GarciaLogo" type="Sprite2D" parent="."]
+z_index = 1
+position = Vector2(986, 236)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("8_42fyh")
+
+[node name="scoreWatson" type="Label" parent="."]
+offset_left = 340.0
+offset_top = 182.0
+offset_right = 532.0
+offset_bottom = 350.0
+theme_override_colors/font_color = Color(1, 0.745116, 0.324188, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("9_pno7m")
+theme_override_font_sizes/font_size = 135
+text = "x"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="colon" type="Label" parent="."]
+offset_left = 533.0
+offset_top = 185.0
+offset_right = 632.0
+offset_bottom = 353.0
+theme_override_colors/font_color = Color(1, 0.745116, 0.324188, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("9_pno7m")
+theme_override_font_sizes/font_size = 135
+text = ":"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="scoreGarcia" type="Label" parent="."]
+offset_left = 629.0
+offset_top = 184.0
+offset_right = 823.0
+offset_bottom = 348.0
+theme_override_colors/font_color = Color(1, 0.745116, 0.324188, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("9_pno7m")
+theme_override_font_sizes/font_size = 135
+text = "x"
+vertical_alignment = 1
+
+[node name="GamePaused" type="Sprite2D" parent="."]
+position = Vector2(566, 57)
+scale = Vector2(0.43, 0.43)
+texture = ExtResource("11_xbkjs")
+
+[node name="Lost" type="Sprite2D" parent="."]
+position = Vector2(578, 51)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("12_dyiw8")
+
+[node name="Won" type="Sprite2D" parent="."]
+position = Vector2(577, 62)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("13_yxivq")
+
+[node name="watsonReaction" parent="." instance=ExtResource("14_h0u3h")]
+position = Vector2(356, 430)
+scale = Vector2(1.5, 1.5)
+script = null
+
+[node name="garciaReaction" parent="." instance=ExtResource("15_2jld5")]
+position = Vector2(782, 428)
+scale = Vector2(1.5, 1.5)
+
+[connection signal="ready" from="." to="." method="_on_ready"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="next" to="." method="_on_next_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="Button3" to="." method="_on_button_3_pressed"]

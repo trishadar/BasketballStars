@@ -1,0 +1,37 @@
+[gd_scene load_steps=6 format=3 uid="uid://d08ejfygx5dhb"]
+
+[ext_resource type="Texture2D" uid="uid://djveqgym0sil4" path="res://ball.png" id="1_mu7fe"]
+[ext_resource type="Script" path="res://ball.gd" id="1_vcoa8"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_v21no"]
+bounce = 1.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_v31jf"]
+radius = 31.0161
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ikom2"]
+radius = 31.0
+
+[node name="ball" type="RigidBody2D"]
+position = Vector2(-1, 0)
+physics_material_override = SubResource("PhysicsMaterial_v21no")
+script = ExtResource("1_vcoa8")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-4.76837e-07, 2.00001)
+scale = Vector2(0.05, 0.051)
+texture = ExtResource("1_mu7fe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, 2)
+shape = SubResource("CircleShape2D_v31jf")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 3)
+shape = SubResource("CircleShape2D_ikom2")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="ready" from="." to="." method="_on_ready"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
